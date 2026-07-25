@@ -7,7 +7,7 @@
     <a href="https://tool.long920.cn/loki-service/"><img src="https://app.readthedocs.org/projects/zhenzi0322-tool/badge/?version=latest" alt="Documentation Status"></a>
 </p>
 
-> Python logging handler for [Grafana Loki](https://grafana.com/loki)，支持自定义 HTTP Headers、Basic 认证、异步队列、结构化日志。
+> `Python`异步日志处理器，支持同时输出本地日志与上报`Grafana Loki`，兼容结构化日志、自定义`HTTP`请求头及`Basic`认证。
 
 ## 特性
 
