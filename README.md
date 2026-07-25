@@ -3,7 +3,7 @@
   <h1>loki-service</h1>
   <a href="https://pypi.org/project/loki-service/"><img src="https://img.shields.io/pypi/v/loki-service.svg" alt="PyPI version"></a>
   <a href="https://pypi.org/project/loki-service/"><img src="https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white" alt="Python"></a>
-  <a href="https://github.com/zhenzi0322/maillite/blob/main/LICENSE"><img src="https://img.shields.io/pypi/l/loki-service.svg" alt="License"></a>
+  <a href="https://github.com/zhenzi0322-package/loki-service/blob/master/LICENSE"><img src="https://img.shields.io/pypi/l/loki-service.svg" alt="License"></a>
     <a href="https://tool.long920.cn/loki-service/"><img src="https://app.readthedocs.org/projects/zhenzi0322-tool/badge/?version=latest" alt="Documentation Status"></a>
 </p>
 
