@@ -83,12 +83,12 @@ jobs:
 
       # Python依赖
       - name: Install build dependencies
-        run: pip install Pillow Cython setuptools wheel mypy requests rfc3339 py2pydso -i https://pypi.org/simple
+        run: pip install Pillow Cython setuptools wheel mypy requests rfc3339 py2pydso==1.4.6 -i https://pypi.org/simple
 
       # 执行自研构建脚本 --keep-tmp 异常时保留临时目录
       - name: Build protected wheel (keep tmp for debug)
         working-directory: demo
-        run: python -m py2pydso package --package-name loki_service --output-dir ../wheelhouse --keep-tmp
+        run: python -m py2pydso package -m loki_service -o ../wheelhouse --pyi
 
       # 跨平台打印wheel列表
       - name: Print all built wheels in wheelhouse
