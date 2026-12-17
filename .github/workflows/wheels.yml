@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "手动输入发布版本号（例如 1.2.3，可带或不带 v 前缀）"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -19,8 +25,35 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: ubuntu-24.04
+            python: "3.8"
+          - os: ubuntu-24.04
+            python: "3.9"
+          - os: ubuntu-24.04
+            python: "3.10"
+          - os: ubuntu-24.04
+            python: "3.11"
+          - os: ubuntu-24.04
+            python: "3.12"
+          - os: ubuntu-24.04
+            python: "3.13"
+          - os: ubuntu-24.04
+            python: "3.14"
+          - os: windows-latest
+            python: "3.8"
+          - os: windows-latest
+            python: "3.9"
+          - os: windows-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.14"
 
     steps:
       - name: Checkout main repo
@@ -124,6 +157,24 @@ jobs:
     needs: build-wheels
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout for release tagging
+        uses: actions/checkout@v4
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            V="${{ github.event.inputs.version }}"
+            case "$V" in
+              v*) : ;;
+              *) V="v$V" ;;
+            esac
+          else
+            V="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=$V" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $V"
+
       - name: Download all wheel artifacts
         uses: actions/download-artifact@v4
         with:
@@ -139,6 +190,7 @@ jobs:
       - name: Create GitHub Release with assets
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
           files: dist/*
           generate_release_notes: true
         env:
